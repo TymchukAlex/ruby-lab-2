@@ -1,0 +1,28 @@
+application:
+  name: "NHL | Season statistics"
+  log_level: info
+  log_path: logs/collector.log
+source:
+  urls:
+    - https://www.scrapethissite.com/pages/forms/
+    - https://www.scrapethissite.com/pages/forms/?page_num=2
+  timeout: 10
+  workers: 2
+  card: tr.team
+  fields:
+    team: {selector: "td.name", type: text}
+    season: {selector: "td.year", type: year}
+    wins: {selector: "td.wins", type: count}
+    win_rate: {selector: "td.pct", type: ratio}
+    goal_diff: {selector: "td.diff", type: integer}
+selection:
+  min_win_rate: 500
+  min_goal_diff: 0
+database:
+  adapter: sqlite
+  path: data/seasons.sqlite3
+  table: team_seasons
+exports:
+  json: output/seasons.json
+  csv: output/seasons.csv
+  yaml: output/seasons.yml
